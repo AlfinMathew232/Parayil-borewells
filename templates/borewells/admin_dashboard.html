@@ -1,0 +1,102 @@
+{% extends 'borewells/base.html' %}
+{% block title %}Admin - Dashboard{% endblock %}
+{% block content %}
+<div class="admin-page reveal">
+  <div class="admin-toolbar mb-4">
+    <div>
+      <span class="text-uppercase small text-muted">Admin</span>
+      <h1 class="h4 mb-1">Operations control room</h1>
+      <p class="text-muted small mb-0">Monitor every public section before clients land on the site.</p>
+    </div>
+    <div class="d-flex flex-wrap gap-2">
+      <a href="/admin/company/" class="btn btn-soft btn-sm"><i class="bi bi-building me-1"></i>Company</a>
+      <a href="/admin/services/" class="btn btn-soft btn-sm"><i class="bi bi-list-check me-1"></i>Services</a>
+      <a href="/admin/gallery/" class="btn btn-soft btn-sm"><i class="bi bi-images me-1"></i>Gallery</a>
+      <a href="/admin/founders/" class="btn btn-soft btn-sm"><i class="bi bi-people me-1"></i>Founders</a>
+      <a href="/admin/testimonials/" class="btn btn-soft btn-sm"><i class="bi bi-chat-quote me-1"></i>Testimonials</a>
+      <a href="/admin/logout/" class="btn btn-outline-danger btn-sm"><i class="bi bi-box-arrow-right me-1"></i>Logout</a>
+    </div>
+  </div>
+
+  <div class="row g-3 mb-4">
+    <div class="col-6 col-md-3">
+      <div class="stat-card">
+        <div class="icon bg-primary-subtle text-primary"><i class="bi bi-list-check"></i></div>
+        <div>
+          <p class="label">Services</p>
+          <p class="value">{{ service_count }}</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-6 col-md-3">
+      <div class="stat-card">
+        <div class="icon bg-info-subtle text-info"><i class="bi bi-images"></i></div>
+        <div>
+          <p class="label">Gallery</p>
+          <p class="value">{{ image_count }}</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-6 col-md-3">
+      <div class="stat-card">
+        <div class="icon bg-success-subtle text-success"><i class="bi bi-person-heart"></i></div>
+        <div>
+          <p class="label">Founders</p>
+          <p class="value">{{ founder_count }}</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-6 col-md-3">
+      <a href="/admin/messages/" class="text-decoration-none">
+      <div class="stat-card">
+        <div class="icon bg-warning-subtle text-warning"><i class="bi bi-envelope-open"></i></div>
+        <div>
+          <p class="label">Messages</p>
+          <p class="value">{{ message_count }}</p>
+        </div>
+      </div>
+      </a>
+    </div>
+  </div>
+
+  <div class="row g-4">
+    <div class="col-lg-8">
+      <div class="card shadow-sm border-0 h-100">
+        <div class="card-body d-flex flex-column gap-3">
+          <div class="d-flex justify-content-between flex-wrap gap-2">
+            <div>
+              <h5 class="mb-1">Freshness checklist</h5>
+              <p class="text-muted small mb-0">Keep the homepage relevant for this season.</p>
+            </div>
+            <div class="d-flex flex-wrap gap-2">
+              <a href="/admin/services/" class="btn btn-primary btn-sm btn-pill"><i class="bi bi-plus-circle me-1"></i>Add service</a>
+              <a href="/admin/gallery/" class="btn btn-outline-primary btn-sm btn-pill"><i class="bi bi-cloud-arrow-up me-1"></i>Upload gallery</a>
+            </div>
+          </div>
+          <div class="insight-card">
+            <ul class="timeline-list">
+              <li><span>Latest pricing slab update</span><strong>{{ service_count }} live rows</strong></li>
+              <li><span>Gallery photos</span><strong>{{ image_count }} visuals</strong></li>
+              <li><span>Testimonials displayed</span><strong>{{ message_count }}+ leads / week</strong></li>
+            </ul>
+          </div>
+          <p class="text-muted small mb-0">Tips: rotate fresh rig photos every fortnight, highlight festive offers and keep founder bios crisp for trust.</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-4">
+      <div class="card shadow-sm border-0 h-100">
+        <div class="card-body">
+          <h5 class="mb-3">Quick actions</h5>
+          <div class="d-grid gap-2">
+            <a href="/admin/company/" class="btn btn-light border btn-pill text-start"><i class="bi bi-building me-2 text-primary"></i>Update company profile</a>
+            <a href="/admin/testimonials/" class="btn btn-light border btn-pill text-start"><i class="bi bi-chat-quote me-2 text-primary"></i>Refresh testimonials</a>
+            <a href="/admin/founders/" class="btn btn-light border btn-pill text-start"><i class="bi bi-people me-2 text-primary"></i>Manage founders</a>
+            <a href="/admin/messages/" class="btn btn-light border btn-pill text-start"><i class="bi bi-envelope-open me-2 text-primary"></i>View messages</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,521 @@
+{% extends 'borewells/base.html' %}
+{% load static %}
+{% block title %}Parayil Borewells - Manarcaud, Kottayam{% endblock %}
+{% block content %}
+<section id="home" class="hero-section reveal mb-5">
+  <div class="row align-items-center g-4">
+    <div class="col-lg-6 pe-lg-5">
+      <div class="hero-badge">
+        <i class="bi bi-lightning-charge-fill text-primary"></i>
+        Trusted Borewell Experts • Kerala
+      </div>
+      <h1 class="hero-title mt-3">{{ company.name|default:"Parayil Borewells" }}</h1>
+      <p class="hero-subtitle">{{ company.tagline|default:"End-to-end borewell drilling, pumps and plumbing for reliable drinking water" }}</p>
+      <div class="hero-tags">
+        <span class="pill"><i class="bi bi-geo-alt me-1"></i>Manarcaud, Kottayam</span>
+        <span class="pill"><i class="bi bi-calendar3 me-1"></i>Since {{ company.established_year|default:1991 }}</span>
+        {% if company and company.plumbing_available %}
+          <span class="pill"><i class="bi bi-droplet-half me-1"></i>Plumbing support</span>
+        {% endif %}
+      </div>
+      <div class="d-flex flex-wrap gap-3">
+        <a href="#contact" class="btn btn-primary btn-lg btn-pill shadow-sm">
+          <i class="bi bi-telephone-outbound me-2"></i>Request a Call
+        </a>
+        <a href="#services" class="btn btn-outline-primary btn-lg btn-pill">
+          View charges <i class="bi bi-arrow-right ms-2"></i>
+        </a>
+      </div>
+      <div class="hero-highlights">
+        <div>
+          <span class="label">Response</span>
+          <strong>Under 15 minutes</strong>
+        </div>
+        <div>
+          <span class="label">Fleet</span>
+          <strong>Own rigs & pumps</strong>
+        </div>
+        <div>
+          <span class="label">Coverage</span>
+          <strong>Kottayam & beyond</strong>
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-6">
+      <div class="hero-panel">
+        <div class="hero-card shadow-lg">
+          {% if company and company.logo %}
+            <img src="{{ company.logo.url }}" class="img-fluid hero-logo" alt="Company logo" />
+          {% else %}
+            <div class="placeholder-logo">Parayil Borewells</div>
+          {% endif %}
+          <div class="hero-stats mt-4">
+            <div>
+              <div class="stat-value">{{ company.years_active|default:"33+" }}</div>
+              <div class="stat-label">Years of service</div>
+            </div>
+            <div>
+              <div class="stat-value">300000+</div>
+              <div class="stat-label">Successful bores</div>
+            </div>
+            <div>
+              <div class="stat-value">24/7</div>
+              <div class="stat-label">Customer care</div>
+            </div>
+          </div>
+        </div>
+        <div class="hero-mini-card shadow">
+          <div class="d-flex align-items-center gap-3">
+            <div class="icon-badge"><i class="bi bi-shield-check"></i></div>
+            <div>
+              <div class="small text-uppercase text-muted">Assured Quality</div>
+              <div class="fw-semibold">Transparent pricing & daily progress updates.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about" class="mb-5 reveal">
+  <div class="section-heading">
+    <span class="kicker">Know us better</span>
+    <h2 class="section-title">34+ years of deep soil expertise</h2>
+    <p class="text-muted mb-0">Local insight, modern rigs and committed people keep every bore aligned to Kerala’s terrain.</p>
+  </div>
+  <div class="row g-4 align-items-stretch">
+    <div class="col-lg-7">
+      <div class="card card-body shadow-sm h-100 about-card">
+        {% if company and company.about %}
+          <div class="about-text">{{ company.about|linebreaks }}</div>
+        {% else %}
+          <p class="mb-3">Parayil Borewell was established in 1991 in Manarcaud, Kottayam, providing reliable borewell drilling for drinking water, pumps, and accessories. We blend traditional wisdom with modern rigs to deliver clean water access for homes, farms and institutions.</p>
+          <p class="mb-0">From hydro surveys to pump commissioning, every step is managed in-house for consistent quality.</p>
+        {% endif %}
+      </div>
+    </div>
+    <div class="col-lg-5">
+      <div class="stacked-cards">
+        <div class="mini-card">
+          <i class="bi bi-brightness-high"></i>
+          <div>
+            <strong>Soil & rock profiling</strong>
+            <p class="mb-0 small text-muted">Experienced geologists guide rig depth and casing.</p>
+          </div>
+        </div>
+        <div class="mini-card">
+          <i class="bi bi-tools"></i>
+          <div>
+            <strong>Own plumbing crew</strong>
+            <p class="mb-0 small text-muted">Pumps, piping, electrical and service all under one roof.</p>
+          </div>
+        </div>
+        <div class="mini-card">
+          <i class="bi bi-clock-history"></i>
+          <div>
+            <strong>Daily updates</strong>
+            <p class="mb-0 small text-muted">WhatsApp progress photos & clear charge sheets.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="services" class="mb-5 reveal">
+  <div class="section-heading text-center">
+    <span class="kicker">Services & charges</span>
+    <h2 class="section-title">Transparent rates, itemised by depth</h2>
+    <p class="text-muted mb-0">Every package includes site inspection, supervised drilling and safety-first pumping solutions.</p>
+  </div>
+  <div class="row g-4">
+    {% for s in services %}
+      <div class="col-12 col-md-6 col-lg-4">
+        <div class="service-card h-100">
+          <div class="service-icon">
+            <span><i class="bi bi-droplet-half"></i></span>
+          </div>
+          <div class="service-meta">
+            <h5 class="mb-1">{{ s.title }}</h5>
+          </div>
+          {% if s.description %}<p class="text-muted small mb-0">{{ s.description }}</p>{% endif %}
+        </div>
+      </div>
+    {% empty %}
+      <div class="col-12 text-muted text-center">No services yet.</div>
+    {% endfor %}
+  </div>
+</section>
+
+<section id="process" class="mb-5 reveal">
+  <div class="section-heading text-center">
+    <span class="kicker">How we work</span>
+    <h2 class="section-title">Seamless execution, end to end</h2>
+    <p class="text-muted mb-0">From hydro survey to commissioning, one team guides you with transparent updates.</p>
+  </div>
+  <div class="row g-4">
+    <div class="col-md-4">
+      <div class="value-card h-100">
+        <div class="value-icon"><i class="bi bi-geo"></i></div>
+        <h5>Site intelligence</h5>
+        <p class="text-muted small mb-0">On-ground inspection, soil profiling and permits handled before the rig arrives.</p>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="value-card h-100">
+        <div class="value-icon"><i class="bi bi-truck"></i></div>
+        <h5>Precision drilling</h5>
+        <p class="text-muted small mb-0">Own fleet reaches anywhere in Kottayam, Idukki, Ernakulam, Pathanamthitta with calibrated depth tracking and safety protocols.</p>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="value-card h-100">
+        <div class="value-icon"><i class="bi bi-droplet-half"></i></div>
+        <h5>Pumps & plumbing</h5>
+        <p class="text-muted small mb-0">Dedicated plumbing and electrical crew commissions motors, piping and AMC in one go.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="gallery" class="mb-5 reveal">
+  <div class="section-heading d-flex flex-wrap justify-content-between align-items-center">
+    <div>
+      <span class="kicker">Field moments</span>
+      <h2 class="section-title">Shots from recent rigs</h2>
+      
+    </div>
+    <a href="#contact" class="btn btn-outline-primary btn-pill btn-sm">Plan your site</a>
+  </div>
+  {% if images %}
+    <div class="gallery-showcase">
+      <div class="gallery-view">
+        {% for media in images %}
+          {% with media_url=media.image.url|lower %}
+            {% if media_url|slice:"-4:" == ".mp4" or media_url|slice:"-5:" == ".webm" or media_url|slice:"-4:" == ".mov" %}
+              {% with media_type="video" %}
+                <div class="gallery-slide {% if forloop.first %}active{% endif %}" data-type="{{ media_type }}" data-slide="{{ forloop.counter0 }}">
+                  <div class="media-frame">
+                    <video playsinline muted preload="metadata" controls class="gallery-media">
+                      <source src="{{ media.image.url }}" />
+                    </video>
+                  </div>
+                  {% if media.title or media.caption %}
+                    <div class="gallery-meta">
+                      <strong>{{ media.title|default:"Rig action" }}</strong>
+                      {% if media.caption %}<span>{{ media.caption }}</span>{% endif %}
+                    </div>
+                  {% endif %}
+                </div>
+              {% endwith %}
+            {% else %}
+              {% with media_type="image" %}
+                <div class="gallery-slide {% if forloop.first %}active{% endif %}" data-type="{{ media_type }}" data-slide="{{ forloop.counter0 }}">
+                  <div class="media-frame">
+                    <img src="{{ media.image.url }}" alt="{{ media.title|default:'Gallery photo' }}" class="gallery-media" loading="lazy" />
+                  </div>
+                  {% if media.title or media.caption %}
+                    <div class="gallery-meta">
+                      <strong>{{ media.title|default:"Rig action" }}</strong>
+                      {% if media.caption %}<span>{{ media.caption }}</span>{% endif %}
+                    </div>
+                  {% endif %}
+                </div>
+              {% endwith %}
+            {% endif %}
+          {% endwith %}
+        {% endfor %}
+        <button class="gallery-nav prev" type="button" aria-label="Previous media"><i class="bi bi-chevron-left"></i></button>
+        <button class="gallery-nav next" type="button" aria-label="Next media"><i class="bi bi-chevron-right"></i></button>
+        <div class="gallery-progress"><span class="bar"></span></div>
+      </div>
+      <div class="gallery-thumbs">
+        {% for media in images %}
+          {% with media_url=media.image.url|lower %}
+            {% if media_url|slice:"-4:" == ".mp4" or media_url|slice:"-5:" == ".webm" or media_url|slice:"-4:" == ".mov" %}
+              <button class="gallery-thumb {% if forloop.first %}active{% endif %}" data-slide="{{ forloop.counter0 }}" type="button">
+                <div class="thumb-frame is-video">
+                  <video muted preload="metadata">
+                    <source src="{{ media.image.url }}" />
+                  </video>
+                  <span class="video-pill"><i class="bi bi-play-fill"></i> Video</span>
+                </div>
+                {% if media.title %}<small>{{ media.title }}</small>{% endif %}
+              </button>
+            {% else %}
+              <button class="gallery-thumb {% if forloop.first %}active{% endif %}" data-slide="{{ forloop.counter0 }}" type="button">
+                <div class="thumb-frame">
+                  <img src="{{ media.image.url }}" alt="{{ media.title|default:'Gallery preview' }}" loading="lazy" />
+                </div>
+                {% if media.title %}<small>{{ media.title }}</small>{% endif %}
+              </button>
+            {% endif %}
+          {% endwith %}
+        {% endfor %}
+      </div>
+    </div>
+  {% else %}
+    <div class="admin-empty text-center">No media yet. Upload crisp images or MP4 clips from the admin gallery.</div>
+  {% endif %}
+</section>
+
+<section id="testimonials" class="mb-5 reveal">
+  <div class="section-heading text-center">
+    <span class="kicker">Client voices</span>
+    <h2 class="section-title">Kerala trusts Parayil</h2>
+  </div>
+  <div class="row g-4">
+    {% for t in testimonials %}
+      <div class="col-12 col-md-6">
+        <div class="testimonial-card h-100">
+          <div class="d-flex gap-3">
+            {% if t.photo %}
+              <img src="{{ t.photo.url }}" class="rounded-circle testimonial-photo" alt="{{ t.name }}" />
+            {% else %}
+              <div class="rounded-circle testimonial-photo placeholder d-flex align-items-center justify-content-center">
+                <i class="bi bi-chat-quote"></i>
+              </div>
+            {% endif %}
+            <div>
+              <p class="mb-3 text-muted">“{{ t.quote }}”</p>
+              <div class="fw-semibold">{{ t.name }}</div>
+              {% if t.designation %}<div class="small text-secondary">{{ t.designation }}</div>{% endif %}
+            </div>
+          </div>
+        </div>
+      </div>
+    {% empty %}
+      <div class="col-12 text-muted text-center">Add testimonials via Admin.</div>
+    {% endfor %}
+  </div>
+  <div class="text-center mt-4">
+    <a href="#contact" class="btn btn-soft btn-pill"><i class="bi bi-send me-1"></i>Share your feedback</a>
+  </div>
+</section>
+
+<section id="founders" class="mb-5 reveal">
+  <div class="section-heading text-center">
+    <span class="kicker">Leadership</span>
+    <h2 class="section-title">Founder & Co-Founders</h2>
+  </div>
+  <div class="row g-4">
+    {% for f in founders %}
+      <div class="col-12 col-md-6">
+        <div class="founder-card h-100">
+          <div class="row g-0 align-items-center">
+            <div class="col-4">
+              {% if f.photo %}
+                <img src="{{ f.photo.url }}" class="img-fluid rounded-start" alt="{{ f.name }}" />
+              {% else %}
+                <div class="founder-placeholder">No photo</div>
+              {% endif %}
+            </div>
+            <div class="col-8">
+              <div class="card-body">
+                <h5 class="card-title mb-1">{{ f.name }}</h5>
+                <div class="small text-muted mb-2">
+                  <i class="bi bi-person-badge me-1"></i>{{ f.get_role_display }}
+                  {% if f.phone %} • <i class="bi bi-telephone me-1"></i>{{ f.phone }}{% endif %}
+                  {% if f.phone_secondary %} • <i class="bi bi-telephone me-1"></i>{{ f.phone_secondary }}{% endif %}
+                </div>
+                {% if f.bio %}<p class="mb-0 small text-muted">{{ f.bio }}</p>{% endif %}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    {% empty %}
+      <div class="col-12 text-muted text-center">Add founders via Admin.</div>
+    {% endfor %}
+  </div>
+</section>
+
+<section id="contact" class="mb-5 reveal contact-section">
+  <div class="section-heading text-center">
+    <span class="kicker">Contact</span>
+    <h2 class="section-title">Let’s plan your borewell</h2>
+    <p class="text-muted mb-0">Reach out anytime for inspections, quotations or emergency pump service.</p>
+  </div>
+  <div class="contact-grid">
+    <div class="contact-panel highlight">
+      <div class="contact-chip">Available 24/7 in Kerala</div>
+      <h3 class="mb-2">Phones &amp; Email</h3>
+      {% with primary_number=company.phone_primary|default:"9447119875" secondary_number=company.phone_alt|default:"9894309402" %}
+        <div class="contact-callouts">
+          <a class="contact-pill" href="tel:{{ primary_number }}"><i class="bi bi-telephone-outbound"></i>{{ primary_number }}</a>
+          <a class="contact-pill" href="tel:{{ secondary_number }}"><i class="bi bi-telephone-outbound"></i>{{ secondary_number }}</a>
+          <a class="contact-pill" href="mailto:{{ company.email|default:'parayilmanarcad@gmail.com' }}"><i class="bi bi-envelope"></i>{{ company.email|default:"parayilmanarcad@gmail.com" }}</a>
+        </div>
+      {% endwith %}
+      <div class="contact-address">
+        <h6><i class="bi bi-geo-alt me-1 text-primary"></i>Address</h6>
+        <p class="mb-0">{{ company.address|default:"Manarcaud, Kottayam, Kerala" }}</p>
+      </div>
+      <div class="contact-founders mt-3">
+        <h6 class="text-uppercase small text-muted mb-1">Founders &amp; Co-founders</h6>
+        <div class="d-flex flex-wrap gap-2">
+          {% for f in founders|slice:":4" %}
+            <span class="contact-tag">{{ f.name }}</span>
+          {% empty %}
+            <span class="contact-tag">Parayil Family</span>
+          {% endfor %}
+        </div>
+      </div>
+      <div class="contact-actions mt-4">
+        <a class="btn btn-primary btn-pill" href="tel:{{ company.phone_primary|default:'9447119875' }}"><i class="bi bi-telephone-outbound me-1"></i>Call now</a>
+        <a class="btn btn-success btn-pill" target="_blank" href="https://wa.me/919894309402"><i class="bi bi-whatsapp me-1"></i>WhatsApp</a>
+      </div>
+    </div>
+    <div class="contact-panel form-panel">
+      <div class="form-wrapper">
+        <div class="d-flex align-items-center justify-content-between mb-3">
+          <div>
+            <h5 class="mb-1">Send a message</h5>
+            <p class="text-muted small mb-0">Every inquiry is emailed instantly to our support inbox.</p>
+          </div>
+        </div>
+        <form method="post" action="{% url 'contact_submit' %}" class="row g-3">
+          {% csrf_token %}
+          <div class="col-md-6">
+            <label class="form-label">Name</label>
+            {{ contact_form.name }}
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Phone</label>
+            {{ contact_form.phone }}
+          </div>
+          <div class="col-12">
+            <label class="form-label">Email</label>
+            {{ contact_form.email }}
+          </div>
+          <div class="col-12">
+            <label class="form-label">Message</label>
+            {{ contact_form.message }}
+          </div>
+          <div class="col-12 d-flex gap-2 flex-wrap">
+            <button class="btn btn-primary btn-pill" type="submit"><i class="bi bi-send me-1"></i>Send</button>
+            {% if request.session.whatsapp_url %}
+              <a class="btn btn-success btn-pill" href="{{ request.session.whatsapp_url }}" target="_blank"><i class="bi bi-whatsapp me-1"></i>Open WhatsApp</a>
+            {% endif %}
+          </div>
+        </form>
+      </div>
+      <div class="map-shell">
+        {% if company and company.google_maps_embed %}
+          {% if '<iframe' in company.google_maps_embed %}
+            {{ company.google_maps_embed|safe }}
+          {% else %}
+            <iframe src="{{ company.google_maps_embed }}" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+          {% endif %}
+        {% else %}
+          <iframe src="https://maps.google.com/maps?q=Manarcaud,+Kottayam,+Kerala&output=embed" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const slider = document.querySelector('.gallery-view');
+    if (!slider) return;
+    const slides = Array.from(slider.querySelectorAll('.gallery-slide'));
+    if (!slides.length) return;
+    const thumbs = Array.from(document.querySelectorAll('.gallery-thumb'));
+    const progressBar = slider.querySelector('.gallery-progress .bar');
+    let currentIndex = slides.findIndex(slide => slide.classList.contains('active'));
+    if (currentIndex < 0) currentIndex = 0;
+    let timer;
+
+    const pauseSlideMedia = (slide) => {
+      if (!slide) return;
+      const video = slide.querySelector('video');
+      if (video) {
+        if (video.__galleryHandle) {
+          video.removeEventListener('ended', video.__galleryHandle);
+          video.__galleryHandle = null;
+        }
+        video.pause();
+        video.currentTime = 0;
+      }
+    };
+
+    const setProgress = (duration) => {
+      if (!progressBar) return;
+      progressBar.classList.remove('animate');
+      progressBar.style.transitionDuration = '0ms';
+      progressBar.style.transform = 'scaleX(0)';
+      void progressBar.offsetWidth;
+      progressBar.style.transitionDuration = `${duration}ms`;
+      progressBar.classList.add('animate');
+      progressBar.style.transform = 'scaleX(1)';
+    };
+
+    const goTo = (index) => {
+      if (!slides[index] || index === currentIndex) return;
+      pauseSlideMedia(slides[currentIndex]);
+      slides[currentIndex].classList.remove('active');
+      thumbs[currentIndex]?.classList.remove('active');
+      currentIndex = index;
+      slides[currentIndex].classList.add('active');
+      thumbs[currentIndex]?.classList.add('active');
+      queueAdvance();
+    };
+
+    const next = () => {
+      const nextIndex = (currentIndex + 1) % slides.length;
+      goTo(nextIndex);
+    };
+
+    const queueAdvance = () => {
+      clearTimeout(timer);
+      if (progressBar) {
+        progressBar.classList.remove('video-mode');
+        progressBar.style.transitionDuration = '0ms';
+        progressBar.style.transform = 'scaleX(0)';
+      }
+      const activeSlide = slides[currentIndex];
+      if (!activeSlide) return;
+      const type = activeSlide.dataset.type;
+      const video = activeSlide.querySelector('video');
+      if (type === 'video' && video) {
+        if (progressBar) progressBar.classList.add('video-mode');
+        video.currentTime = 0;
+        video.muted = true;
+        video.play().catch(() => {});
+        const handleVideoEnd = () => {
+          video.removeEventListener('ended', handleVideoEnd);
+          video.__galleryHandle = null;
+          next();
+        };
+        if (video.__galleryHandle) {
+          video.removeEventListener('ended', video.__galleryHandle);
+        }
+        video.__galleryHandle = handleVideoEnd;
+        video.addEventListener('ended', handleVideoEnd);
+      } else {
+        const duration = 5000;
+        setProgress(duration);
+        timer = setTimeout(next, duration);
+      }
+    };
+
+    slider.querySelector('.gallery-nav.prev')?.addEventListener('click', () => {
+      const prevIndex = (currentIndex - 1 + slides.length) % slides.length;
+      goTo(prevIndex);
+    });
+
+    slider.querySelector('.gallery-nav.next')?.addEventListener('click', next);
+
+    thumbs.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const idx = Number(btn.dataset.slide);
+        goTo(idx);
+      });
+    });
+
+    queueAdvance();
+  });
+</script>
+{% endblock %}

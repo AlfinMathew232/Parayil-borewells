@@ -1,0 +1,72 @@
+{% extends 'borewells/base.html' %}
+{% block title %}Admin - Services{% endblock %}
+{% block content %}
+<div class="admin-page reveal">
+  <div class="admin-toolbar mb-4">
+    <div>
+      <span class="text-uppercase small text-muted">Services</span>
+      <h1 class="h4 mb-1">Charges & Packages</h1>
+      <p class="text-muted small mb-0">Clients see this grid before calling. Keep units, currency and availability precise.</p>
+    </div>
+    <div class="d-flex flex-wrap gap-2">
+      <a href="/admin/" class="btn btn-soft btn-sm"><i class="bi bi-arrow-left me-1"></i>Dashboard</a>
+      <a href="/admin/logout/" class="btn btn-outline-danger btn-sm"><i class="bi bi-box-arrow-right me-1"></i>Logout</a>
+    </div>
+  </div>
+
+  <div class="row g-4">
+    <div class="col-md-5">
+      <div class="card shadow-sm border-0 h-100">
+        <div class="card-body">
+          <h5 class="mb-1">Add new service</h5>
+          <p class="text-muted small mb-3">Mention drilling type, depth slabs or accessories with clear units.</p>
+          <form method="post" class="form-modern">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button class="btn btn-primary w-100 btn-pill"><i class="bi bi-plus-circle me-1"></i>Add service</button>
+          </form>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-7">
+      <div class="card shadow-sm border-0">
+        <div class="card-body">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <h5 class="mb-0">Existing services</h5>
+            <span class="badge text-bg-light">{{ services|length }} records</span>
+          </div>
+          <div class="table-responsive">
+            <table class="table table-modern align-middle">
+              <thead>
+                <tr>
+                  <th>Title</th>
+                  <th>Description</th>
+                  <th class="text-end">Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for s in services %}
+                  <tr>
+                    <td><div class="fw-semibold">{{ s.title }}</div></td>
+                    <td>{% if s.description %}<small class="text-muted">{{ s.description }}</small>{% else %}—{% endif %}</td>
+                    <td class="text-end">
+                      <a href="/admin/services/{{ s.id }}/edit/" class="btn btn-outline-primary btn-sm btn-pill">Edit</a>
+                      <a href="/admin/services/{{ s.id }}/delete/" class="btn btn-outline-danger btn-sm btn-pill" onclick="return confirm('Delete?')">Delete</a>
+                    </td>
+                  </tr>
+                {% empty %}
+                  <tr>
+                    <td colspan="3">
+                      <div class="admin-empty">No services yet. Add base drilling depth + pump packages to get started.</div>
+                    </td>
+                  </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

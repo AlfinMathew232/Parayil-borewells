@@ -1,0 +1,58 @@
+{% extends 'borewells/base.html' %}
+{% block title %}Admin - Gallery{% endblock %}
+{% block content %}
+<div class="admin-page reveal">
+  <div class="admin-toolbar mb-4">
+    <div>
+      <span class="text-uppercase small text-muted">Gallery</span>
+      <h1 class="h4 mb-1">Visual library</h1>
+      <p class="text-muted small mb-0">Fresh rigs, plumbing shots and team photos keep the landing page alive.</p>
+    </div>
+    <div class="d-flex flex-wrap gap-2">
+      <a href="/admin/" class="btn btn-soft btn-sm"><i class="bi bi-arrow-left me-1"></i>Dashboard</a>
+      <a href="/admin/logout/" class="btn btn-outline-danger btn-sm"><i class="bi bi-box-arrow-right me-1"></i>Logout</a>
+    </div>
+  </div>
+  <div class="row g-4">
+    <div class="col-md-5">
+      <div class="card shadow-sm border-0 h-100">
+        <div class="card-body">
+          <h5 class="mb-1">Upload new image</h5>
+          <p class="text-muted small mb-3">Add crisp photos of rigs, plumbing panels or finished bore sites.</p>
+          <form method="post" enctype="multipart/form-data" class="form-modern">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button class="btn btn-primary w-100 btn-pill"><i class="bi bi-cloud-arrow-up me-1"></i>Upload</button>
+          </form>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-7">
+      <div class="row g-3">
+        {% for img in images %}
+          <div class="col-6 col-md-4">
+            <div class="gallery-admin-card shadow-sm">
+              <div class="img-wrapper">
+                <img src="{{ img.image.url }}" alt="{{ img.title }}" />
+                <div class="img-actions">
+                  <a href="/admin/gallery/{{ img.id }}/delete/" class="btn btn-sm btn-outline-light btn-pill" onclick="return confirm('Delete?')">
+                    <i class="bi bi-trash"></i>
+                  </a>
+                </div>
+              </div>
+              <div class="card-body p-2">
+                <div class="small fw-semibold text-truncate">{{ img.title|default:"Untitled" }}</div>
+                {% if img.caption %}<div class="small text-muted text-truncate">{{ img.caption }}</div>{% endif %}
+              </div>
+            </div>
+          </div>
+        {% empty %}
+          <div class="col-12">
+            <div class="admin-empty">No images yet. Add at least 8 shots for a balanced grid.</div>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

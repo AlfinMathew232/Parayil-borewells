@@ -1,0 +1,66 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Admin Login - Parayil</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet" />
+    <link href="{% static 'css/site.css' %}?v=12" rel="stylesheet" />
+  </head>
+  <body class="auth-page">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-12 col-xl-10">
+          <div class="row g-0 auth-card">
+            <div class="col-lg-6 auth-illustration">
+              <div class="position-relative">
+                <span class="badge bg-light text-primary mb-3">Parayil Admin</span>
+                <h2 class="fw-semibold">Secure access for quick content updates</h2>
+                <p class="login-cta">Update charges, gallery, founders and testimonials in minutes. This private panel controls everything customers see.</p>
+                <ul class="list-unstyled small d-grid gap-2 mb-0">
+                  <li><i class="bi bi-check-circle me-2"></i>24x7 protected access</li>
+                  <li><i class="bi bi-check-circle me-2"></i>Dedicated Kerala support</li>
+                  <li><i class="bi bi-check-circle me-2"></i>Audit trail ready</li>
+                </ul>
+              </div>
+            </div>
+            <div class="col-lg-6 bg-white login-card">
+              <div class="text-center mb-4">
+                <div class="brand-avatar mb-2">PB</div>
+                <h1 class="h4 mb-1">Welcome back</h1>
+                <p class="text-muted small mb-0">Sign in to continue managing the website.</p>
+                <div class="mt-3">
+                  <a href="/" class="btn btn-outline-primary btn-sm btn-pill"><i class="bi bi-house-door me-1"></i>Go to website</a>
+                </div>
+              </div>
+              {% if messages %}
+                {% for message in messages %}
+                  <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+                {% endfor %}
+              {% endif %}
+              <form method="post" class="form-modern">
+                {% csrf_token %}
+                <div class="mb-3">
+                  <label class="form-label">Username</label>
+                  <input name="username" class="form-control" placeholder="Enter admin username" />
+                </div>
+                <div class="mb-3">
+                  <label class="form-label">Password</label>
+                  <input type="password" name="password" class="form-control" placeholder="Enter password" />
+                </div>
+                <button class="btn btn-primary w-100 btn-pill"><i class="bi bi-box-arrow-in-right me-1"></i>Sign in</button>
+              </form>
+              <p class="text-center text-muted small mt-3 mb-0">Facing issues? Call {{ company.phone_primary|default:"+91 98943 09402" }} for admin support.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>
